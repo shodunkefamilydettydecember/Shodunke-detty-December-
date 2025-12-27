@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shodunke's Family Detty December</title>
+  <meta name="description" content="Shodunke's Family Detty December — One Family, One Vibe" />
+
+  <!-- Tailwind CDN for quick styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom small extras on top of Tailwind */
+    .confetti { animation: confetti 6s linear infinite; }
+    @keyframes confetti { 0%{transform:translateY(-10px)} 100%{transform:translateY(10px)} }
+    .fade {
+      transition: opacity .25s ease, transform .25s ease;
+    }
+  </style>
+</head>
+<body class="bg-red-700 text-gray-900 min-h-screen leading-relaxed">
+  <!-- Header -->
+  <header class="bg-red-800/80 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Logo placeholder: replace src with your logo path -->
+        <img id="site-logo" src="assets/logo.png" alt="Shodunke's Family Detty December logo" class="w-16 h-16 rounded-full object-cover shadow-lg border-2 border-yellow-300" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=64 height=64><rect width=100% height=100% fill=%27%23b91c1c%27/><text x=50% y=50% font-size=10 fill=%27%23ffd700%27 dominant-baseline=middle text-anchor=middle font-family=Arial>LOGO</text></svg>'"/>
+        <div class="hidden sm:block">
+          <div class="text-yellow-300 font-bold">Shodunke's Family</div>
+          <div class="text-white font-extrabold text-lg">Detty December</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex gap-6 items-center text-white">
+        <a href="#home" class="hover:underline">Home</a>
+        <a href="#our-family" class="hover:underline">Our Family</a>
+        <a href="#photo-album" class="hover:underline">Photo Album</a>
+        <a href="#olumo" class="hover:underline">Olumo Rock</a>
+        <a href="#guestbook" class="hover:underline">Guestbook</a>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="menuBtn" class="text-white">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu (simple) -->
+  <div id="mobileMenu" class="md:hidden bg-red-800/90 text-white hidden">
+    <div class="px-4 py-3 flex flex-col gap-2">
+      <a href="#home" class="block">Home</a>
+      <a href="#our-family" class="block">Our Family</a>
+      <a href="#photo-album" class="block">Photo Album</a>
+      <a href="#olumo" class="block">Olumo Rock</a>
+      <a href="#guestbook" class="block">Guestbook</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <main id="home" class="pb-20">
+    <section class="relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 text-center pt-8">
+        <div class="mx-auto max-w-xl">
+          <!-- big logo area -->
+          <div class="bg-red-700/0 rounded-xl p-6">
+            <img src="assets/hero-logo.png" alt="hero" id="heroLogo" class="mx-auto w-48 h-48 object-contain drop-shadow-lg" onerror="this.style.display='none'"/>
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mt-4">WELCOME TO<br/><span class="text-yellow-300">SHODUNKE'S FAMILY DETTY DECEMBER</span></h1>
+            <p class="mt-4 text-white/90">One Family, One Vibe — bring the warmth, the laughter and the memories.</p>
+
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+              <a href="#photo-album" class="px-6 py-3 rounded-full bg-yellow-400 font-semibold shadow hover:scale-105 transform transition">View Gallery</a>
+              <a href="#olumo" class="px-6 py-3 rounded-full bg-white/10 border border-white/20 text-white hover:scale-105 transform transition">Our Olumo Rock Adventure</a>
+            </div>
+
+            <!-- Family photo placeholder -->
+            <div class="mt-8">
+              <div id="familyPhotoPlaceholder" class="mx-auto w-full max-w-3xl bg-amber-50/80 rounded-xl p-8 shadow-lg">
+                <div class="h-48 flex items-center justify-center rounded-md bg-white/60 text-red-700 font-bold">Family Photo (upload later)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative ornaments/confetti -->
+      <div class="pointer-events-none absolute inset-0 -z-10">
+        <svg class="w-full h-full" viewBox="0 0 800 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- subtle stars -->
+          <g fill="none" stroke="#ffd700" stroke-opacity="0.08" stroke-width="2">
+            <circle cx="60" cy="60" r="1"/>
+            <circle cx="720" cy="80" r="1"/>
+            <circle cx="520" cy="280" r="1"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Quick gallery preview -->
+    <section id="photo-album" class="max-w-6xl mx-auto px-4 mt-10">
+      <h2 class="text-2xl font-bold text-white">Photo Album</h2>
+      <p class="text-white/80 mt-1">Upload and browse event photos. Photos are stored in your browser (for now).</p>
+
+      <div class="mt-4 flex gap-3 items-center">
+        <label class="inline-flex items-center gap-2 bg-yellow-400 px-4 py-2 rounded cursor-pointer font-semibold">
+          + Upload Photos
+          <input id="imageInput" type="file" multiple accept="image/*" class="hidden" />
+        </label>
+        <button id="clearGallery" class="px-3 py-2 rounded bg-white/10 border border-white/20 text-white">Clear gallery</button>
+      </div>
+
+      <div id="galleryGrid" class="mt-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Our Family -->
+    <section id="our-family" class="max-w-6xl mx-auto px-4 mt-10 text-white">
+      <h2 class="text-2xl font-bold">Our Family</h2>
+      <p class="text-white/80 mt-1">50+ members — click a name to add or edit a short bio.</p>
+
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4" id="familyGrid"></div>
+
+      <div class="mt-4 space-y-2">
+        <input id="memberName" placeholder="Add member name (e.g. Tunde)" class="px-3 py-2 rounded" />
+        <button id="addMember" class="px-4 py-2 bg-yellow-400 rounded font-semibold">Add member</button>
+      </div>
+    </section>
+
+    <!-- Olumo Rock Adventure -->
+    <section id="olumo" class="max-w-6xl mx-auto px-4 mt-10 text-white">
+      <h2 class="text-2xl font-bold">Olumo Rock Adventure</h2>
+      <p class="text-white/80 mt-1">A special page for the Abeokuta trip — upload photos and stories.</p>
+
+      <div class="mt-4 flex gap-3 items-center">
+        <label class="inline-flex items-center gap-2 bg-yellow-400 px-4 py-2 rounded cursor-pointer font-semibold">
+          + Upload Olumo Photos
+          <input id="olumoInput" type="file" multiple accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <div id="olumoGrid" class="mt-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- Guestbook -->
+    <section id="guestbook" class="max-w-6xl mx-auto px-4 mt-10 text-white">
+      <h2 class="text-2xl font-bold">Guestbook</h2>
+      <p class="text-white/80 mt-1">Drop a message for the family to read.</p>
+
+      <div class="mt-4 flex flex-col gap-2">
+        <input id="guestName" placeholder="Your name" class="px-3 py-2 rounded" />
+        <textarea id="guestMessage" placeholder="Write a message..." class="px-3 py-2 rounded"></textarea>
+        <button id="leaveMsg" class="px-4 py-2 bg-yellow-400 rounded font-semibold">Leave a message</button>
+      </div>
+
+      <div id="guestbookList" class="mt-4 space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-red-900 text-white py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <p class="font-semibold">Shodunke's Family Detty December — One Family, One Vibe</p>
+      <p class="text-sm text-white/80 mt-2">Made with ❤️ — replace this site with hosted version when ready.</p>
+    </div>
+  </footer>
+
+  <!-- Image modal -->
+  <div id="imageModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden max-w-3xl w-full">
+      <div class="p-3 flex justify-between items-center border-b">
+        <div class="font-bold">Photo</div>
+        <button id="closeModal" class="px-3 py-1">Close</button>
+      </div>
+      <div class="p-3 bg-gray-50" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Simple UI interactivity + localStorage-backed gallery and family list
+    const imageInput = document.getElementById('imageInput');
+    const galleryGrid = document.getElementById('galleryGrid');
+    const clearGallery = document.getElementById('clearGallery');
+    const olumoInput = document.getElementById('olumoInput');
+    const olumoGrid = document.getElementById('olumoGrid');
+
+    const familyGrid = document.getElementById('familyGrid');
+    const addMemberBtn = document.getElementById('addMember');
+    const memberNameInput = document.getElementById('memberName');
+
+    const guestName = document.getElementById('guestName');
+    const guestMessage = document.getElementById('guestMessage');
+    const leaveMsg = document.getElementById('leaveMsg');
+    const guestbookList = document.getElementById('guestbookList');
+
+    const imageModal = document.getElementById('imageModal');
+    const modalBody = document.getElementById('modalBody');
+    const closeModal = document.getElementById('closeModal');
+
+    // Mobile menu
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Helpers
+    function readFilesToBase64(files, cb) {
+      const out = [];
+      let loaded = 0;
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          out.push({ name: file.name, data: e.target.result });
+          loaded++;
+          if (loaded === files.length) cb(out);
+        }
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Gallery handling
+    function loadGallery() {
+      const stored = JSON.parse(localStorage.getItem('gallery') || '[]');
+      galleryGrid.innerHTML = '';
+      stored.forEach((img, idx) => {
+        const el = document.createElement('div');
+        el.className = 'rounded overflow-hidden shadow bg-white/80 cursor-pointer';
+        el.innerHTML = `<img src="${img.data}" alt="${img.name}" class="w-full h-36 object-cover" data-idx="${idx}"/>`;
+        el.querySelector('img').addEventListener('click', () => openModal(img.data));
+        galleryGrid.appendChild(el);
+      });
+    }
+
+    function saveGallery(arr) { localStorage.setItem('gallery', JSON.stringify(arr)); loadGallery(); }
+
+    imageInput.addEventListener('change', (e) => {
+      readFilesToBase64(e.target.files, (files) => {
+        const current = JSON.parse(localStorage.getItem('gallery') || '[]');
+        const merged = current.concat(files);
+        saveGallery(merged);
+      });
+      e.target.value = '';
+    });
+
+    clearGallery.addEventListener('click', () => {
+      if (confirm('Clear all photos from local gallery?')) {
+        localStorage.removeItem('gallery'); loadGallery();
+      }
+    });
+
+    // Olumo gallery (separate)
+    function loadOlumo() {
+      const stored = JSON.parse(localStorage.getItem('olumo') || '[]');
+      olumoGrid.innerHTML = '';
+      stored.forEach((img, idx) => {
+        const el = document.createElement('div');
+        el.className = 'rounded overflow-hidden shadow bg-white/80 cursor-pointer';
+        el.innerHTML = `<img src="${img.data}" alt="${img.name}" class="w-full h-36 object-cover" data-idx="${idx}"/>`;
+        el.querySelector('img').addEventListener('click', () => openModal(img.data));
+        olumoGrid.appendChild(el);
+      });
+    }
+
+    olumoInput.addEventListener('change', (e) => {
+      readFilesToBase64(e.target.files, (files) => {
+        const current = JSON.parse(localStorage.getItem('olumo') || '[]');
+        const merged = current.concat(files);
+        localStorage.setItem('olumo', JSON.stringify(merged)); loadOlumo();
+      });
+      e.target.value = '';
+    });
+
+    // Family list (simple)
+    function loadFamily() {
+      const stored = JSON.parse(localStorage.getItem('family') || '[]');
+      familyGrid.innerHTML = '';
+      stored.forEach((m, idx) => {
+        const el = document.createElement('div');
+        el.className = 'bg-white/90 rounded p-3 text-center shadow';
+        el.innerHTML = `<div class="font-bold text-red-700">${m.name}</div><div class="text-sm text-gray-700 mt-1">${m.bio||''}</div><div class="mt-2 flex gap-2 justify-center"><button class="px-2 py-1 bg-yellow-400 rounded" data-idx="${idx}" onclick="editMember(${idx})">Edit</button><button class="px-2 py-1 bg-red-600 text-white rounded" data-idx="${idx}" onclick="removeMember(${idx})">Remove</button></div>`;
+        familyGrid.appendChild(el);
+      });
+    }
+
+    addMemberBtn.addEventListener('click', () => {
+      const name = memberNameInput.value.trim();
+      if (!name) return alert('Type a name');
+      const current = JSON.parse(localStorage.getItem('family') || '[]');
+      current.push({ name });
+      localStorage.setItem('family', JSON.stringify(current));
+      memberNameInput.value = '';
+      loadFamily();
+    });
+
+    window.editMember = function(idx) {
+      const current = JSON.parse(localStorage.getItem('family') || '[]');
+      const name = prompt('Edit name', current[idx].name);
+      if (name !== null) { current[idx].name = name; localStorage.setItem('family', JSON.stringify(current)); loadFamily(); }
+    }
+
+    window.removeMember = function(idx) {
+      if (!confirm('Remove this member?')) return;
+      const current = JSON.parse(localStorage.getItem('family') || '[]');
+      current.splice(idx,1); localStorage.setItem('family', JSON.stringify(current)); loadFamily();
+    }
+
+    // Guestbook
+    function loadGuestbook() {
+      const stored = JSON.parse(localStorage.getItem('guestbook') || '[]');
+      guestbookList.innerHTML = '';
+      stored.slice().reverse().forEach(msg => {
+        const el = document.createElement('div');
+        el.className = 'p-3 bg-white/90 rounded shadow';
+        el.innerHTML = `<div class="font-bold text-red-700">${escapeHtml(msg.name)}</div><div class="text-sm text-gray-700 mt-1">${escapeHtml(msg.message)}</div><div class="text-xs text-gray-500 mt-1">${new Date(msg.date).toLocaleString()}</div>`;
+        guestbookList.appendChild(el);
+      });
+    }
+
+    leaveMsg.addEventListener('click', () => {
+      const name = guestName.value.trim();
+      const message = guestMessage.value.trim();
+      if (!name || !message) return alert('Provide name and message');
+      const current = JSON.parse(localStorage.getItem('guestbook') || '[]');
+      current.push({ name, message, date: new Date().toISOString() });
+      localStorage.setItem('guestbook', JSON.stringify(current));
+      guestName.value = '';
+      guestMessage.value = '';
+      loadGuestbook();
+    });
+
+    // Modal
+    function openModal(src) {
+      modalBody.innerHTML = `<img src="${src}" alt="big" class="w-full h-auto" />`;
+      imageModal.classList.remove('hidden');
+      imageModal.classList.add('flex');
+    }
+    closeModal.addEventListener('click', () => {
+      imageModal.classList.add('hidden'); imageModal.classList.remove('flex');
+    });
+    imageModal.addEventListener('click', (e) => { if (e.target === imageModal) { imageModal.classList.add('hidden'); imageModal.classList.remove('flex'); } });
+
+    // safe escape
+    function escapeHtml(s) { return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    // init
+    loadGallery(); loadOlumo(); loadFamily(); loadGuestbook();
+
+    // small instruction: replace logo and hero images in /assets or change the src attributes
+    console.log('Shodunke site ready (local demo). Replace assets/logo.png and assets/hero-logo.png with your images.');
+  </script>
+</body>
+</html>
